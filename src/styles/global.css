@@ -169,6 +169,69 @@ a:focus-visible {
   line-height: 1.8;
 }
 
+.home-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: clamp(76px, 10vw, 120px);
+}
+
+.section-card {
+  min-height: 142px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  background: #faf9f6;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.section-card:hover {
+  border-color: #c7a093;
+  background: #fbf8f3;
+}
+
+.section-card-label {
+  color: var(--muted);
+  font: 10px/1.5 var(--mono);
+  letter-spacing: 0.11em;
+}
+
+.section-card-main {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-card-main > span:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.section-card-title {
+  font-size: 20px;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+}
+
+.section-card-description {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.section-card-arrow {
+  color: var(--accent);
+  font-size: 18px;
+  transition: transform 160ms ease;
+}
+
+.section-card:hover .section-card-arrow {
+  transform: translate(2px, -2px);
+}
+
 .recent-posts {
   padding-bottom: clamp(76px, 10vw, 120px);
 }
@@ -274,6 +337,33 @@ a:focus-visible {
 .about-content {
   min-height: 150px;
   padding-top: 30px;
+}
+
+.category-page {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding: 50px 0 clamp(80px, 12vw, 136px);
+}
+
+.category-header {
+  padding-block: clamp(52px, 9vw, 92px) 42px;
+}
+
+.category-header h1 {
+  margin: 18px 0 10px;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 1.28;
+}
+
+.category-empty {
+  margin: 0;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .archive-page > h1 {
@@ -428,6 +518,23 @@ a:focus-visible {
     font-size: 11px;
   }
 
+  .home-sections {
+    gap: 9px;
+  }
+
+  .section-card {
+    min-height: 126px;
+    padding: 16px 14px;
+  }
+
+  .section-card-title {
+    font-size: 18px;
+  }
+
+  .section-card-description {
+    font-size: 11px;
+  }
+
   .post-row {
     grid-template-columns: 1fr 20px;
     gap: 6px 14px;
@@ -456,6 +563,10 @@ a:focus-visible {
   }
 
   .article-page {
+    padding-top: 34px;
+  }
+
+  .category-page {
     padding-top: 34px;
   }
 

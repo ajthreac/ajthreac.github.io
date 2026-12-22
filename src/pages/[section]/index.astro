@@ -1,0 +1,52 @@
+---
+import PostList from '../../components/PostList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/posts.js';
+
+export function getStaticPaths() {
+  const sections = [
+    {
+      slug: 'algorithm',
+      title: '算法',
+      label: 'ALGORITHM',
+      description: '题解、思路与竞赛记录。',
+    },
+    {
+      slug: 'traffic',
+      title: '交通',
+      label: 'TRANSPORT',
+      description: '铁路、轨道交通与出行笔记。',
+    },
+    {
+      slug: 'lang',
+      title: '语言',
+      label: 'LANGUAGE',
+      description: '外语学习与日常练习。',
+    },
+  ];
+
+  return sections.map((section) => ({
+    params: { section: section.slug },
+    props: { section },
+  }));
+}
+
+const { section } = Astro.props;
+const posts = (await getPosts()).filter((post) => post.data.section === section.slug);
+---
+
+<BaseLayout title={section.title + ' · ajthreac · 随手记'} description={section.description}>
+  <section class="category-page" aria-labelledby="category-heading">
+    <a class="back-link" href="/">← 返回首页</a>
+    <header class="category-header">
+      <p class="eyebrow">{section.label}</p>
+      <h1 id="category-heading">{section.title}</h1>
+      <p class="intro-copy">{section.description}</p>
+    </header>
+    {posts.length > 0 ? (
+      <PostList posts={posts} />
+    ) : (
+      <p class="category-empty">这个分栏还没有文章。</p>
+    )}
+  </section>
+</BaseLayout>

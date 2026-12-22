@@ -3,6 +3,7 @@ title: 2025.09 复健记录
 date: 2025-09-15T03:46:19.284Z
 updated: 2025-09-21T12:56:09.822Z
 description: 记录 CF2143 和 ABC422 的动态规划、树状数组与分层图题解。
+section: algorithm
 ---
 
 ## DP

@@ -9,6 +9,7 @@ const posts = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     description: z.string(),
+    section: z.enum(['algorithm', 'traffic', 'lang']).optional(),
   }),
 });
 
