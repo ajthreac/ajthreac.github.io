@@ -17,6 +17,19 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site) : unde
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f6f2" />
     <meta name="description" content={description} />
+    <script is:inline>
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let theme = prefersDark ? 'dark' : 'light';
+
+      try {
+        const savedTheme = localStorage.getItem('ajthreac-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          theme = savedTheme;
+        }
+      } catch {}
+
+      document.documentElement.dataset.theme = theme;
+    </script>
     <title>{title}</title>
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="alternate" type="application/atom+xml" title="ajthreac · 随手记" href="/atom.xml" />
@@ -27,13 +40,23 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site) : unde
       <header class="site-header">
         <a class="wordmark" href="/" aria-label="ajthreac 随手记首页">
           <span class="wordmark-mark" aria-hidden="true">a.</span>
-          <span><em class="wordmark-name">ajthreac</em> <span class="wordmark-divider">/</span> NOTES</span>
+          <span><em class="wordmark-name">ajthreac</em><span class="wordmark-notes"> <span class="wordmark-divider">/</span> NOTES</span></span>
         </a>
         <nav class="site-nav" aria-label="主导航">
           <a href="/">首页</a>
           <a href="/archives/">归档</a>
           <a href="/about/">关于</a>
           <a href="https://github.com/ajthreac" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <button
+            class="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="夜间模式"
+            aria-pressed="false"
+            title="切换到夜间模式"
+          >
+            <span data-theme-icon aria-hidden="true">☾</span>
+          </button>
         </nav>
       </header>
 
@@ -46,5 +69,33 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site) : unde
         <span>写代码，也写下一些想法。</span>
       </footer>
     </div>
+    <script>
+      const toggle = document.querySelector('[data-theme-toggle]');
+      const icon = document.querySelector('[data-theme-icon]');
+      const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+      function syncThemeToggle() {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        const label = isDark ? '切换到日间模式' : '切换到夜间模式';
+
+        toggle?.setAttribute('aria-label', label);
+        toggle?.setAttribute('title', label);
+        toggle?.setAttribute('aria-pressed', String(isDark));
+        if (icon) icon.textContent = isDark ? '☼' : '☾';
+        if (themeColor) themeColor.content = isDark ? '#161916' : '#f7f6f2';
+      }
+
+      syncThemeToggle();
+      toggle?.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = nextTheme;
+
+        try {
+          localStorage.setItem('ajthreac-theme', nextTheme);
+        } catch {}
+
+        syncThemeToggle();
+      });
+    </script>
   </body>
 </html>
