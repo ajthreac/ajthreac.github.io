@@ -31,4 +31,4 @@ section: algorithm
 
 文章地址沿用 Hexo 的年月日和文件名格式。提交并推送到 `master` 后，GitHub Actions 会自动构建并发布到 GitHub Pages。
 
-个人介绍页面在 `src/pages/about.astro` 中填写。文章的 `section` 可选值为 `algorithm`、`traffic` 和 `lang`，分别对应算法、交通和语言分栏。
+个人介绍页面在 `src/pages/about.astro` 中填写。文章的 `section` 可选值为 `algorithm`、`transport` 和 `lang`，分别对应算法、交通和语言分栏。
