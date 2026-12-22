@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../../../layouts/BaseLayout.astro';
+import { formatDate } from '../../../../../lib/posts.js';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+
+  return posts.map((post) => {
+    const date = post.data.date;
+
+    return {
+      params: {
+        year: String(date.getUTCFullYear()),
+        month: String(date.getUTCMonth() + 1).padStart(2, '0'),
+        day: String(date.getUTCDate()).padStart(2, '0'),
+        slug: post.id,
+      },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title + ' · AJH · 随手记'} description={post.data.description} article>
+  <article class="article-page">
+    <a class="back-link" href="/">← 返回首页</a>
+    <header class="article-header">
+      <p class="eyebrow">算法与随笔</p>
+      <h1>{post.data.title}</h1>
+      <div class="article-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.updated && <span>更新于 {formatDate(post.data.updated)}</span>}
+      </div>
+    </header>
+    <div class="article-content">
+      <Content />
+    </div>
+    <div class="article-end" aria-hidden="true"><span></span><span></span><span></span></div>
+  </article>
+</BaseLayout>

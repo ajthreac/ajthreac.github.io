@@ -1,0 +1,8 @@
+.DS_Store
+*.log
+public/
+.deploy*/
+_multiconfig.yml
+node_modules/
+dist/
+.astro/

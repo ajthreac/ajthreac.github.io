@@ -1,0 +1,18 @@
+---
+import { formatDate, getPostPath } from '../lib/posts.js';
+
+const { posts } = Astro.props;
+---
+
+<div class="post-list">
+  {posts.map((post) => (
+    <article class="post-row">
+      <time class="post-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <div class="post-summary">
+        <h2><a href={getPostPath(post)}>{post.data.title}</a></h2>
+        <p>{post.data.description}</p>
+      </div>
+      <a class="post-arrow" href={getPostPath(post)} aria-label={'阅读《' + post.data.title + '》'}>↗</a>
+    </article>
+  ))}
+</div>
