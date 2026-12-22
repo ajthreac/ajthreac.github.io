@@ -35,7 +35,7 @@ export async function GET({ site }) {
   const feed = [
     '<?xml version="1.0" encoding="utf-8"?>',
     '<feed xmlns="http://www.w3.org/2005/Atom">',
-    '<title>AJH · 随手记</title>',
+    '<title>ajthreac · 随手记</title>',
     '<id>' + homeUrl + '</id>',
     '<link href="' + homeUrl + '" />',
     '<link href="' + feedUrl + '" rel="self" />',

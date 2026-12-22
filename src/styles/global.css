@@ -93,6 +93,10 @@ a:focus-visible {
   color: #a3a49d;
 }
 
+.wordmark-name {
+  font-style: italic;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
@@ -251,6 +255,25 @@ a:focus-visible {
 
 .archive-page {
   padding: clamp(72px, 11vw, 128px) 0 clamp(80px, 12vw, 136px);
+}
+
+.about-page {
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding: clamp(72px, 11vw, 128px) 0 clamp(80px, 12vw, 136px);
+}
+
+.about-page > h1 {
+  margin: 20px 0 0;
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  line-height: 1.28;
+}
+
+.about-content {
+  min-height: 150px;
+  padding-top: 30px;
 }
 
 .archive-page > h1 {

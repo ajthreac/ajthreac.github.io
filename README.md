@@ -1,4 +1,4 @@
-# AJH · 随手记
+# ajthreac · 随手记
 
 使用 Astro 构建的个人博客，部署在 GitHub Pages。
 
@@ -29,3 +29,5 @@ description: 一句话摘要
 ```
 
 文章地址沿用 Hexo 的年月日和文件名格式。提交并推送到 `master` 后，GitHub Actions 会自动构建并发布到 GitHub Pages。
+
+个人介绍页面在 `src/pages/about.astro` 中填写。
